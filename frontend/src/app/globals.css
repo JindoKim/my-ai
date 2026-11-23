@@ -1,0 +1,273 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ════════════════════════════════════════════════════════════
+   My AI — Clean White & Charcoal Dark Design System
+   (Native implementation inspired by ollama-chat/theme/custom.css)
+   ════════════════════════════════════════════════════════════ */
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f0f4f9;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(11, 87, 208, 0.08);
+  --bg-hover-strong: rgba(11, 87, 208, 0.14);
+  --bg-user-bubble: #e9eef6;
+  --bg-code: #f5f8fc;
+
+  --text-primary: #1f1f1f;
+  --text-secondary: #444746;
+  --text-muted: #5f6368;
+
+  --border-subtle: #e3e8ef;
+  --border-strong: #c9ced6;
+
+  --accent: #0b57d0;
+  --accent-soft: #d3e3fd;
+  --accent-fg: #ffffff;
+
+  --shadow-composer: 0 1px 3px rgba(60, 64, 67, 0.08), 0 4px 16px rgba(60, 64, 67, 0.06);
+  --shadow-popover: 0 8px 28px rgba(60, 64, 67, 0.16);
+}
+
+html.dark {
+  --bg-canvas: #131314;
+  --bg-surface: #1b1c1e;
+  --bg-elevated: #222326;
+  --bg-hover: rgba(138, 180, 248, 0.12);
+  --bg-hover-strong: rgba(138, 180, 248, 0.19);
+  --bg-user-bubble: #2a2c30;
+  --bg-code: #1b1c1e;
+
+  --text-primary: #e3e3e3;
+  --text-secondary: #c4c7c5;
+  --text-muted: #9aa0a6;
+
+  --border-subtle: #303134;
+  --border-strong: #444746;
+
+  --accent: #8ab4f8;
+  --accent-soft: #2b3a55;
+  --accent-fg: #062e6f;
+
+  --shadow-composer: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-popover: 0 8px 32px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Inter", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: "SF Mono", "JetBrains Mono", Menlo, Monaco, ui-monospace, SFMono-Regular, monospace;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* ── Markdown Prose ──────────────────────────────────────── */
+.markdown-prose {
+  font-size: 0.975rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+.markdown-prose > *:first-child {
+  margin-top: 0;
+}
+.markdown-prose > *:last-child {
+  margin-bottom: 0;
+}
+.markdown-prose p {
+  margin: 0.65em 0;
+}
+.markdown-prose strong,
+.markdown-prose b {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.markdown-prose h1,
+.markdown-prose h2,
+.markdown-prose h3,
+.markdown-prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 1.15em 0 0.5em;
+  line-height: 1.35;
+}
+.markdown-prose h1 { font-size: 1.45em; }
+.markdown-prose h2 { font-size: 1.25em; }
+.markdown-prose h3 { font-size: 1.1em; }
+.markdown-prose ul,
+.markdown-prose ol {
+  margin: 0.6em 0;
+  padding-left: 1.5em;
+}
+.markdown-prose ul { list-style-type: disc; }
+.markdown-prose ol { list-style-type: decimal; }
+.markdown-prose li { margin: 0.25em 0; }
+.markdown-prose a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.markdown-prose a:hover {
+  text-decoration: underline;
+}
+.markdown-prose blockquote {
+  margin: 0.8em 0;
+  padding: 0.25em 1em;
+  border-left: 3px solid var(--accent-soft);
+  color: var(--text-muted);
+}
+.markdown-prose hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.2em 0;
+}
+.markdown-prose table {
+  width: 100%;
+  margin: 0.9em 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.9em;
+}
+.markdown-prose th,
+.markdown-prose td {
+  padding: 0.55em 0.85em;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+.markdown-prose tr:last-child td {
+  border-bottom: none;
+}
+.markdown-prose th {
+  background: var(--bg-surface);
+  font-weight: 600;
+}
+.markdown-prose :not(pre) > code {
+  background: var(--bg-surface);
+  border-radius: 6px;
+  padding: 0.12em 0.42em;
+  font-size: 0.88em;
+}
+.markdown-prose pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 0.95rem 1.05rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: var(--bg-code);
+}
+
+/* Highlight.js balanced light/dark syntax colors */
+.hljs-comment,
+.hljs-quote { color: #6a737d; font-style: italic; }
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst { color: #0b57d0; font-weight: 500; }
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp { color: #137333; }
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable { color: #b06000; }
+.hljs-title,
+.hljs-section,
+.hljs-function { color: #7627bb; }
+.hljs-attr,
+.hljs-attribute,
+.hljs-type,
+.hljs-built_in { color: #007b83; }
+
+html.dark .hljs-comment,
+html.dark .hljs-quote { color: #8b949e; }
+html.dark .hljs-keyword,
+html.dark .hljs-selector-tag,
+html.dark .hljs-subst { color: #8ab4f8; }
+html.dark .hljs-string,
+html.dark .hljs-doctag,
+html.dark .hljs-regexp { color: #81c995; }
+html.dark .hljs-number,
+html.dark .hljs-literal,
+html.dark .hljs-variable { color: #fdd663; }
+html.dark .hljs-title,
+html.dark .hljs-section,
+html.dark .hljs-function { color: #c58af9; }
+html.dark .hljs-attr,
+html.dark .hljs-attribute,
+html.dark .hljs-type,
+html.dark .hljs-built_in { color: #78d9ec; }
+
+/* Shimmer for live thinking */
+@keyframes shimmer-text {
+  0% { background-position: 100% 0; }
+  100% { background-position: -150% 0; }
+}
+.thinking-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--text-muted) 0%,
+    var(--text-muted) 38%,
+    var(--accent) 50%,
+    var(--text-muted) 62%,
+    var(--text-muted) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 2.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-shimmer {
+    animation: none;
+    -webkit-text-fill-color: var(--text-muted);
+  }
+}
+
+/* Native macOS App titlebar safe spacing for traffic-light window buttons */
+html.mac-app .mac-sidebar-header {
+  padding-top: 2.35rem;
+}
+html.mac-app .mac-main-header,
+html.mac-app .mac-main-header-collapsed {
+  padding-top: 0.85rem;
+}
+html.mac-app .mac-main-header-collapsed {
+  padding-left: 5.25rem;
+}

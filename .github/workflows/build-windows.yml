@@ -1,0 +1,45 @@
+name: Build Windows Desktop App (MyAI.exe)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "windows/**"
+      - "macos/make_icon.py"
+      - ".github/workflows/build-windows.yml"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Set up Python & Pillow for icon
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+
+      - name: Generate Windows Icon & Build MyAI.exe
+        shell: pwsh
+        run: |
+          cd windows
+          python make_icon.py app.ico
+          go mod tidy
+          go run github.com/akavel/rsrc@latest -arch amd64 -ico app.ico -o rsrc_windows_amd64.syso
+          $env:CGO_ENABLED = "0"
+          $env:GOOS = "windows"
+          $env:GOARCH = "amd64"
+          go build -trimpath -ldflags "-s -w -H=windowsgui" -o MyAI.exe .
+
+      - name: Upload MyAI.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyAI-Windows-x64
+          path: windows/MyAI.exe
